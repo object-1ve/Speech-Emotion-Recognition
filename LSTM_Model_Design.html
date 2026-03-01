@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSTM Model Architecture</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .diagram-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .box {
+            background-color: white;
+            border: 2px solid #333;
+            padding: 3px 5px;
+            width: 300px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 4px;
+        }
+
+        .box-title {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .box-detail {
+            font-size: 14px;
+            color: #555;
+            font-family: 'Consolas', monospace;
+        }
+
+        .arrow {
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 15px solid #333;
+            margin-bottom: 7px;
+        }
+
+        .line {
+            width: 2px;
+            height: 20px;
+            background-color: #333;
+        }
+
+        /* Dashed container for the main model part */
+        .model-container {
+            border: 2px dashed #666;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: #fafafa;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .label {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background-color: #fafafa;
+            padding: 0 10px;
+            font-weight: bold;
+            color: #666;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>SER LSTM Model Architecture</h1>
+
+    <div class="diagram-container">
+
+        <!-- Input Section -->
+        <div class="box">
+            <div class="box-title">Input Features</div>
+            <div class="box-detail">(Batch, N_Feats)</div>
+            <div class="box-detail" style="font-size: 12px; color: #888;">Librosa</div>
+        </div>
+
+        <div class="line"></div>
+        <div class="arrow"></div>
+
+        <!-- Reshape Operation -->
+        <div class="box">
+            <div class="box-title">Reshape</div>
+            <div class="box-detail">(Batch, 1, N_Feats)</div>
+            <div class="box-detail" style="font-size: 12px; color: #888;">Expand dims for LSTM time_step=1</div>
+        </div>
+
+        <div class="line"></div>
+        <div class="arrow"></div>
+
+        <!-- Main Model Block -->
+        <div class="model-container">
+            <div class="label">Keras Sequential Model</div>
+
+            <!-- LSTM Layer -->
+            <div class="box">
+                <div class="box-title">LSTM Layer</div>
+                <div class="box-detail">Units: 128</div>
+                <div class="box-detail">Input Shape: (1, N_Feats)</div>
+            </div>
+
+            <div class="line"></div>
+            <div class="arrow"></div>
+
+            <!-- Dropout Layer -->
+            <div class="box">
+                <div class="box-title">Dropout Layer</div>
+                <div class="box-detail">Rate: 0.5</div>
+            </div>
+
+            <div class="line"></div>
+            <div class="arrow"></div>
+
+            <!-- Dense Layer -->
+            <div class="box">
+                <div class="box-title">Fully Connected Layer</div>
+                <div class="box-detail">Units: 32</div>
+                <div class="box-detail">Activation: ReLU</div>
+            </div>
+
+            <div class="line"></div>
+            <div class="arrow"></div>
+
+            <!-- Softmax Layer -->
+            <div class="box">
+                <div class="box-title">Softmax Output Layer</div>
+                <div class="box-detail">Units: N_Classes (5)</div>
+                <div class="box-detail">Activation: Softmax</div>
+            </div>
+        </div>
+
+        <div class="line"></div>
+        <div class="arrow"></div>
+
+        <!-- Output -->
+        <div class="box" style="border-color: #27ae60; background-color: #f0fdf4;">
+            <div class="box-title">Prediction</div>
+            <div class="box-detail">Emotion Probabilities</div>
+            <div class="box-detail" style="font-size: 12px; color: #27ae60;">[Angry, Happy, Neutral, Sad, Surprised]</div>
+        </div>
+
+    </div>
+
+</body>
+</html>

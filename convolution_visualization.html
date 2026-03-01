@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>卷积操作示意图</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SimHei', 'Microsoft YaHei', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .matrix {
+            border-collapse: collapse;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .matrix th {
+            padding: 8px;
+            font-weight: normal;
+            border: 1px solid #000;
+            width: 30px;
+            height: 30px;
+            background-color: #e6f3ff;
+        }
+
+        .matrix td {
+            padding: 8px;
+            border: 1px solid #000;
+            width: 30px;
+            height: 30px;
+            background-color: #ffffff;
+        }
+
+        .input-matrix .matrix td {
+            background-color: #e6f3ff;
+        }
+
+        .kernel-matrix .matrix td {
+            background-color: #fff3e6;
+        }
+
+        .kernel-matrix {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .feature-map .matrix td {
+            background-color: #f3e6ff;
+        }
+
+        .matrix-label {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .arrow {
+            position: relative;
+            width: 60px;
+            height: 2px;
+            background-color: #000;
+        }
+
+        .arrow::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: -4px;
+            border-width: 5px 0 5px 8px;
+            border-style: solid;
+            border-color: transparent transparent transparent #000;
+        }
+
+        .convolution-label {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .annotation {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 输入矩阵 -->
+        <div class="input-matrix">
+            <table class="matrix">
+                <tr>
+                    <td>1</td>
+                    <td>0</td>
+                    <td>1</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>0</td>
+                    <td>1</td>
+                    <td>0</td>
+                    <td>1</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>0</td>
+                    <td>1</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>0</td>
+                    <td>1</td>
+                    <td>0</td>
+                    <td>1</td>
+                </tr>
+            </table>
+            <div class="matrix-label">Input (4×4)</div>
+        </div>
+
+        <!-- 箭头 -->
+        <div class="arrow">
+            <div class="convolution-label">Convolution</div>
+        </div>
+
+        <!-- 卷积核 -->
+        <div class="kernel-matrix">
+            <table class="matrix">
+                <tr>
+                    <td>1</td>
+                    <td>1</td>
+                </tr>
+                <tr>
+                    <td>0</td>
+                    <td>1</td>
+                </tr>
+            </table>
+            <div class="matrix-label">Kernel (2×2)</div>
+        </div>
+
+        <!-- 箭头 -->
+        <div class="arrow">
+            <div class="convolution-label">→</div>
+        </div>
+
+        <!-- 特征图 -->
+        <div class="feature-map">
+            <table class="matrix">
+                <tr>
+                    <td>2</td>
+                    <td>1</td>
+                    <td>2</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>2</td>
+                    <td>1</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>1</td>
+                    <td>2</td>
+                </tr>
+            </table>
+            <div class="matrix-label">Feature Map (3×3)</div>
+        </div>
+    </div>
+
+    <div class="title">图2-4 卷积操作示意图</div>
+
+    <div class="annotation">
+        <p>卷积操作过程：</p>
+        <p>1. 卷积核在输入矩阵上滑动（步长=1，无填充）</p>
+        <p>2. 对应位置元素相乘再求和</p>
+        <p>3. 结果作为特征图对应位置的值</p>
+        <p>计算示例：左上角 = (1×1) + (0×1) + (0×0) + (1×1) = 2</p>
+    </div>
+</body>
+</html>

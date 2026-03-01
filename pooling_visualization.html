@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>池化操作示意图</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SimHei', 'Microsoft YaHei', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 80px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .pooling-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pooling-diagram {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .matrix {
+            border-collapse: collapse;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .matrix td {
+            padding: 8px;
+            border: 1px solid #000;
+            width: 35px;
+            height: 35px;
+            background-color: #ffffff;
+        }
+
+        .max-pooling .input-matrix td {
+            background-color: #e6f3ff;
+        }
+
+        .max-pooling .output-matrix td {
+            background-color: #d9f7e9;
+        }
+
+        .average-pooling .input-matrix td {
+            background-color: #f3e6ff;
+        }
+
+        .average-pooling .output-matrix td {
+            background-color: #fff3e6;
+        }
+
+        .highlight {
+            background-color: #ffcccc !important;
+        }
+
+        .arrow {
+            position: relative;
+            width: 60px;
+            height: 2px;
+            background-color: #000;
+        }
+
+        .arrow::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: -4px;
+            border-width: 5px 0 5px 8px;
+            border-style: solid;
+            border-color: transparent transparent transparent #000;
+        }
+
+        .pooling-label {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .sub-label {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 最大池化 -->
+        <div class="pooling-section max-pooling">
+            <div class="pooling-diagram">
+                <!-- 输入矩阵 -->
+                <div class="input-matrix">
+                    <table class="matrix">
+                        <tr>
+                            <td>4</td>
+                            <td>6</td>
+                            <td>-2</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>-8</td>
+                            <td>6</td>
+                            <td>11</td>
+                            <td>7</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>-7</td>
+                            <td>3</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>5</td>
+                            <td>-7</td>
+                            <td>-6</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- 箭头 -->
+                <div class="arrow"></div>
+
+                <!-- 输出矩阵 -->
+                <div class="output-matrix">
+                    <table class="matrix">
+                        <tr>
+                            <td>6</td>
+                            <td>11</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>3</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="pooling-label">Max Pooling</div>
+            <div class="sub-label">(a) 最大池化</div>
+        </div>
+
+        <!-- 平均池化 -->
+        <div class="pooling-section average-pooling">
+            <div class="pooling-diagram">
+                <!-- 输入矩阵 -->
+                <div class="input-matrix">
+                    <table class="matrix">
+                        <tr>
+                            <td>4</td>
+                            <td>6</td>
+                            <td>-2</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>-8</td>
+                            <td>6</td>
+                            <td>11</td>
+                            <td>7</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>-7</td>
+                            <td>3</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>5</td>
+                            <td>-7</td>
+                            <td>-6</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- 箭头 -->
+                <div class="arrow"></div>
+
+                <!-- 输出矩阵 -->
+                <div class="output-matrix">
+                    <table class="matrix">
+                        <tr>
+                            <td>2</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>-2</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="pooling-label">Average Pooling</div>
+            <div class="sub-label">(b) 平均池化</div>
+        </div>
+    </div>
+
+    <div class="title">图2-5 最大池化与平均池化操作过程</div>
+</body>
+</html>

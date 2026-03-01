@@ -1,0 +1,27 @@
+model: lstm
+
+# 数据集
+data_path: datasets/ESD_classified
+class_labels: ["angry", "happy", "neutral", "sad", "surprised"]
+
+# 特征
+feature_folder: features/5-category/librosa_esd_2026-02-12_15-49-44/
+feature_method: l  # 'o': opensmile, 'l': librosa
+
+# Opensmile 配置，只在 'feature_method: o' 时需要设置
+opensmile_config: IS10_paraling
+opensmile_path: /Users/zou/opensmile-2.3.0
+
+# checkpoints
+checkpoint_path: checkpoints/
+checkpoint_name: LSTM_LIBROSA_ESD_2026-02-12_15-49-44
+
+# 训练参数
+epochs: 20
+batch_size: 32
+lr: 0.001
+
+# 模型参数
+rnn_size: 128
+hidden_size: 32
+dropout: 0.5

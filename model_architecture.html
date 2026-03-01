@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>语音情感识别模型结构</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SimHei', 'Microsoft YaHei', Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .model-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .model-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .model-section h3 {
+            color: #764ba2;
+            margin: 20px 0 15px;
+        }
+
+        .model-architecture {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .model-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .layer {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 100px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .input-layer {
+            background-color: #e6f3ff;
+            border-color: #66b3ff;
+        }
+
+        .lstm-layer {
+            background-color: #d9f7e9;
+            border-color: #28a745;
+        }
+
+        .cnn-layer {
+            background-color: #fff3e6;
+            border-color: #ff9800;
+        }
+
+        .dropout-layer {
+            background-color: #fff0f0;
+            border-color: #dc3545;
+        }
+
+        .dense-layer {
+            background-color: #f3e6ff;
+            border-color: #6f42c1;
+        }
+
+        .output-layer {
+            background-color: #fffbe6;
+            border-color: #ffc107;
+        }
+
+        .arrow {
+            font-size: 24px;
+            color: #666;
+        }
+
+        .parameter-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .parameter-table th, .parameter-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .parameter-table th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+
+        .parameter-table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .model-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .model-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .feature-extraction {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-extraction h3 {
+            color: #495057;
+            margin-bottom: 15px;
+        }
+
+        .feature-methods {
+            display: flex;
+            gap: 20px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .feature-method {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 250px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-method h4 {
+            color: #495057;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .model-diagram {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>语音情感识别模型结构</h1>
+            <p class="subtitle">基于深度学习的多模型情感识别系统</p>
+        </header>
+
+        <section class="model-section">
+            <h2>系统架构概览</h2>
+
+            <div class="feature-extraction">
+                <h3>特征提取层</h3>
+                <p>系统支持两种特征提取方法：</p>
+                <div class="feature-methods">
+                    <div class="feature-method">
+                        <h4>Librosa特征提取</h4>
+                        <ul>
+                            <li>梅尔频率倒谱系数 (MFCC)</li>
+                            <li>基频特征 (音高均值、标准差等)</li>
+                            <li>频谱特征 (频谱质心、平坦度等)</li>
+                            <li>能量特征 (均方根能量等)</li>
+                            <li>过零率</li>
+                            <li>色谱图特征</li>
+                        </ul>
+                    </div>
+                    <div class="feature-method">
+                        <h4>OpenSMILE特征提取</h4>
+                        <ul>
+                            <li>IS10_paraling 标准特征集</li>
+                            <li>专业语音分析工具</li>
+                            <li>更多声学特征参数</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="model-section">
+            <h2>深度学习模型结构</h2>
+
+            <h3>LSTM模型</h3>
+            <div class="model-architecture">
+                <div class="model-diagram">
+                    <div class="layer input-layer">
+                        <h4>输入层</h4>
+                        <p>特征向量</p>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="layer lstm-layer">
+                        <h4>LSTM层</h4>
+                        <p>128 units</p>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="layer dropout-layer">
+                        <h4>Dropout</h4>
+                        <p>0.5</p>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="layer dense-layer">
+                        <h4>全连接层</h4>
+                        <p>32 units</p>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="layer output-layer">
+                        <h4>输出层</h4>
+                        <p>Softmax</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <h4>LSTM模型参数</h4>
+                <table class="parameter-table">
+                    <tr>
+                        <th>参数名称</th>
+                        <th>默认值</th>
+                        <th>描述</th>
+                    </tr>
+                    <tr>
+                        <td>rnn_size</td>
+                        <td>128</td>
+                        <td>LSTM隐藏层大小</td>
+                    </tr>
+                    <tr>
+                        <td>hidden_size</td>
+                        <td>32</td>
+                        <td>全连接层大小</td>
+                    </tr>
+                    <tr>
+                        <td>dropout</td>
+                        <td>0.5</td>
+                        <td>Dropout率</td>
+                    </tr>
+                    <tr>
+                        <td>epochs</td>
+                        <td>20</td>
+                        <td>训练轮数</td>
+                    </tr>
+                    <tr>
+                        <td>batch_size</td>
+                        <td>32</td>
+                        <td>批处理大小</td>
+                    </tr>
+                    <tr>
+                        <td>lr</td>
+                        <td>0.001</td>
+                        <td>学习率</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>CNN1D模型</h3>
+            <div class="model-architecture">
+                <div class="model-diagram">
+                    <div class="layer input-layer">
+                        <h4>输入层</h4>
+                        <p>特征向量</p>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="layer cnn-layer">
+                        <h4>卷积层1</h4>
+                        <p>多个卷积核</p>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="layer cnn-layer">
+                        <h4>池化层1</h4>
+                        <p>Max Pooling</p>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="layer cnn-layer">
+                        <h4>卷积层2</h4>
+                        <p>多个卷积核</p>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="layer cnn-layer">
+                        <h4>池化层2</h4>
+                        <p>Max Pooling</p>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="layer dropout-layer">
+                        <h4>Dropout</h4>
+                        <p>0.5</p>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="layer dense-layer">
+                        <h4>全连接层</h4>
+                        <p>32 units</p>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="layer output-layer">
+                        <h4>输出层</h4>
+                        <p>Softmax</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <h4>CNN1D模型参数</h4>
+                <table class="parameter-table">
+                    <tr>
+                        <th>参数名称</th>
+                        <th>默认值</th>
+                        <th>描述</th>
+                    </tr>
+                    <tr>
+                        <td>n_kernels</td>
+                        <td>64</td>
+                        <td>卷积核数量</td>
+                    </tr>
+                    <tr>
+                        <td>kernel_sizes</td>
+                        <td>[3, 5]</td>
+                        <td>卷积核大小</td>
+                    </tr>
+                    <tr>
+                        <td>hidden_size</td>
+                        <td>32</td>
+                        <td>全连接层大小</td>
+                    </tr>
+                    <tr>
+                        <td>dropout</td>
+                        <td>0.5</td>
+                        <td>Dropout率</td>
+                    </tr>
+                    <tr>
+                        <td>epochs</td>
+                        <td>20</td>
+                        <td>训练轮数</td>
+                    </tr>
+                    <tr>
+                        <td>batch_size</td>
+                        <td>32</td>
+                        <td>批处理大小</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="model-section">
+            <h2>传统机器学习模型</h2>
+
+            <div class="model-card">
+                <h4>SVM模型</h4>
+                <ul>
+                    <li>支持向量机分类器</li>
+                    <li>使用线性或RBF核函数</li>
+                    <li>适合小规模数据集</li>
+                    <li>通过网格搜索优化参数</li>
+                </ul>
+            </div>
+
+            <div class="model-card">
+                <h4>MLP模型</h4>
+                <ul>
+                    <li>多层感知器</li>
+                    <li>前馈神经网络</li>
+                    <li>包含输入层、隐藏层和输出层</li>
+                    <li>适合中等规模数据集</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="model-section">
+            <h2>输出层</h2>
+            <p>系统支持多种情感类别分类，默认配置包括：</p>
+            <ul>
+                <li>愤怒 (angry)</li>
+                <li>快乐 (happy)</li>
+                <li>中性 (neutral)</li>
+                <li>悲伤 (sad)</li>
+                <li>惊讶 (surprised)</li>
+            </ul>
+            <p>输出层使用Softmax激活函数，生成各情感类别的概率分布。</p>
+        </section>
+
+        <footer class="footer">
+            <p>语音情感识别系统模型架构图 | 基于深度学习的多模型实现</p>
+        </footer>
+    </div>
+</body>
+</html>
